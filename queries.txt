@@ -1,0 +1,35 @@
+#p_1
+SELECT 
+    orders.id,
+    orders.date,
+    YEAR(orders.date) AS order_year,
+    MONTH(orders.date) AS order_month,
+    DAY(orders.date) AS order_day
+FROM orders;
+
+#p_2
+SELECT 
+    orders.id,
+    orders.date AS original_date,
+    DATE_ADD(orders.date, INTERVAL 1 DAY) AS date_plus_one
+FROM orders;
+
+#p_3
+SELECT 
+    orders.id,
+    orders.date AS original_date,
+    UNIX_TIMESTAMP(orders.date) AS timestamp_seconds
+FROM orders;
+
+#p_4
+SELECT COUNT(*) AS rows_count
+FROM orders
+WHERE orders.date BETWEEN '1996-07-10 00:00:00' AND '1996-10-08 00:00:00';
+
+#p_5
+SELECT 
+    orders.id,
+    orders.date,
+    JSON_OBJECT('id', orders.id, 'date', orders.date) AS json_data
+FROM orders;
+
